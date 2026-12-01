@@ -6,6 +6,8 @@ import type {
   ScooterQuery,
   UpdateScooterInput,
 } from "../schemas/scooter.schema";
+import { AppError } from "@/errors/AppError";
+import { ERROR_MESSAGES } from "@/errors/errorMessages";
 
 export async function getScooters(query: ScooterQuery) {
   const {
@@ -80,7 +82,10 @@ export async function getScooters(query: ScooterQuery) {
 
 export async function getScooterById(id: string) {
   const scooter = await prisma.scooter.findUnique({ where: { id } });
-  return scooter; // null if not found — controller decides how to respond
+  if (!scooter) {
+     throw new AppError(ERROR_MESSAGES.NOT_FOUND ?? "Scooter not found", 404);
+   }
+  return scooter; 
 }
 
 export async function createScooter(data: ScooterInput) {

@@ -13,9 +13,6 @@ export async function getAllScooters(req: Request, res: Response) {
 export async function getScooterByIdController(req: Request, res: Response) {
   const { id } = req.validatedParams as { id: string };
   const scooter = await getScooterById(id);
-  if (!scooter) {
-    new AppError(ERROR_MESSAGES.NOT_FOUND ?? "Scooter not found", 404);
-  }
   res.json({ data: scooter });
 }
 
