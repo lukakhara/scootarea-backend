@@ -9,6 +9,7 @@ export const userRegisterSchema = z.object({
   email: z.email("Please enter a valid email address"),
   password: z
     .string()
+    .trim()
     .min(8, { message: "Password must be at least 8 characters long" })
     .max(100, { message: "Password cannot exceed 100 characters" })
     // Check for at least one uppercase letter

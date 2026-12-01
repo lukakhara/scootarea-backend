@@ -1,8 +1,7 @@
 import type { Request, Response } from "express";
 import {getScooters,getScooterById, createScooter, updateScooter} from "../services/scooter.service";
 import type { ScooterInput, ScooterQuery,UpdateScooterInput } from "../schemas/scooter.schema";
-import { AppError } from "@/errors/AppError";
-import { ERROR_MESSAGES } from "@/errors/errorMessages";
+
 
 export async function getAllScooters(req: Request, res: Response) {
   const query = req.validatedQuery as ScooterQuery;

@@ -9,9 +9,10 @@ export function validateParams(schema: ZodType): RequestHandler {
   return (req, res, next) => {
     const result = schema.safeParse(req.params);
     if (!result.success) {
+      console.log("params:", JSON.stringify(req.params));
       return next(new AppError(ERROR_MESSAGES.VALIDATION_FAILED, 400, treeifyError(result.error)));
     }
-    req.validatedParams= result.data
+    req.validatedParams = result.data;
     next();
   };
 }
