@@ -16,18 +16,19 @@ import {
   validateParams,
   validateQuery,
 } from "../middleware/validate.middleware";
+import { requireAdmin } from "@/middleware/auth.middleware";
 
 const router = Router();
 
-router.get("/",validateQuery(querySchema), getAllScooters);
+router.get("/", validateQuery(querySchema), getAllScooters);
 router.get("/:id", validateParams(idParamSchema), getScooterByIdController);
-router.post("/", validateBody(createScooterSchema), addScooter);
+router.post("/", requireAdmin, validateBody(createScooterSchema), addScooter);
 router.patch(
   "/:id",
+  requireAdmin,
   validateParams(idParamSchema),
   validateBody(updateScooterSchema),
   updateScooterController,
 );
-
 
 export default router;

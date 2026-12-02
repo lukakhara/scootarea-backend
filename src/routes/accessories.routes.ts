@@ -17,18 +17,30 @@ import {
   deleteAccessoryController,
   updateAccessoryController,
 } from "../controller/accessories.controller";
+import { requireAdmin } from "@/middleware/auth.middleware";
 
 const router = Router();
 
 router.get("/", validateQuery(accessoryQuerySchema), getAllAccessories);
 router.get("/:id", validateParams(idParamSchema), getAccessoryById);
-router.post("/", validateBody(createAccessorySchema), addAccessoryController);
+router.post(
+  "/",
+  requireAdmin,
+  validateBody(createAccessorySchema),
+  addAccessoryController,
+);
 router.patch(
   "/:id",
+  requireAdmin,
   validateParams(idParamSchema),
   validateBody(updateAccessorySchema),
   updateAccessoryController,
 );
-router.delete("/:id", validateParams(idParamSchema), deleteAccessoryController);
+router.delete(
+  "/:id",
+  requireAdmin,
+  validateParams(idParamSchema),
+  deleteAccessoryController,
+);
 
 export default router;

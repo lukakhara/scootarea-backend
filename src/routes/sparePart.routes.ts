@@ -18,6 +18,7 @@ import {
   getSparePartByIdController,
   updateSparePartController,
 } from "../controller/sparePart.controller";
+import { requireAdmin } from "@/middleware/auth.middleware";
 
 const router = Router();
 
@@ -28,13 +29,14 @@ router.get(
   validateQuery(localeQuerySchema),
   getSparePartByIdController,
 );
-router.post("/", validateBody(createSparePartSchema), addSparePartController);
+router.post("/",requireAdmin, validateBody(createSparePartSchema), addSparePartController);
 router.patch(
   "/:id",
+  requireAdmin,
   validateParams(idParamSchema),
   validateBody(updateSparePartSchema),
   updateSparePartController,
 );
-router.delete("/:id", validateParams(idParamSchema), deleteSparePartController);
+router.delete("/:id",requireAdmin, validateParams(idParamSchema), deleteSparePartController);
 
 export default router;
