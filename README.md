@@ -131,7 +131,8 @@ curl http://localhost:4000/api/scooters
 
 **Luka Kharaishvili** — Frontend developer, Tbilisi, Georgia
 GitHub https://github.com/lukakhara
-LinkedIn [(https://linkedin.com/in/your-profile)](https://www.linkedin.com/in/luka-kharaishvili-222066289/)
+
+LinkedIn (https://www.linkedin.com/in/luka-kharaishvili-222066289/)
 
 ## License
 
