@@ -39,8 +39,8 @@ app.use(
 );
 app.use(express.json());
 app.use(requestLogger); // now runs before routes, so it actually logs requests
-app.use(sessionMiddleware);
 app.use(globalLimiter); // before routes, otherwise it never applies to them
+app.use(sessionMiddleware);
 
 app.use("/api/scooters", scooterRoutes);
 app.use("/api/accessories", accessoriesRoutes);
@@ -59,9 +59,7 @@ app.use((req, res, next) => {
 // Error-handling middleware — MUST be last, MUST have 4 params
 app.use(errorHandler);
 
-app.get("/", async (req, res) => {
-  res.send("server is running 🏃‍♀️‍➡️🥳");
-});
+
 
 app.listen(5000, () => {
   logger.info(`Server running 🏃‍♀️‍➡️🏃‍♀️‍➡️`);
