@@ -16,6 +16,8 @@ import sessionsRoutes from "./routes/userSession.routes";
 import { sessionMiddleware } from "./config/session";
 import { globalLimiter } from "./middleware/rateLimit.middleware";
 import { errorHandler } from "./middleware/errorHandler";
+import metricsRoutes from "./routes/metrics.routes";
+import { metricsMiddleware } from "./middleware/prometheus";
 
 const app = express();
 
@@ -25,6 +27,9 @@ const allowedOrigins = [
 ].filter(Boolean) as string[];
 
 app.set("trust proxy", 1); // first
+
+app.use(metricsMiddleware);
+app.use('/metrics', metricsRoutes);
 
 app.use(
   cors({
