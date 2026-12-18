@@ -1,9 +1,9 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-const databaseUrl = process.env.DATABASE_URL_POOLED;
+const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL_POOLED is not set");
+  throw new Error("DATABASE_URL is not set");
 }
 
 export default defineConfig({
